@@ -42,6 +42,11 @@ export const Route = createFileRoute("/")({
       // oxlint-disable-next-line typescript/only-throw-error -- TanStack Router's redirect is thrown, by design
       throw redirect({ href: to });
     }
+
+    // Cette app sert l'explorateur poids & consommation, publié comme fichier statique
+    // depuis public/explorateur/ (voir mistral/connect.sh dans le dépôt du scraper).
+    // oxlint-disable-next-line typescript/only-throw-error -- TanStack Router's redirect is thrown, by design
+    throw redirect({ href: "/explorateur/index.html" });
   },
   component: Home,
 });
