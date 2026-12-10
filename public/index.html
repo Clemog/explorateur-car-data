@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorateur poids &amp; consommation — cardata.wiki</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Poids &amp; consommation</h1>
+    <p class="lede">Choisissez une marque, un modèle puis une génération pour obtenir le poids
+      et la consommation mixte moyens. Données <a href="https://cardata.wiki">cardata.wiki</a>,
+      licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </header>
+
+  <form class="picker" autocomplete="off" onsubmit="return false">
+    <div class="field">
+      <label for="make-search">Marque</label>
+      <div class="combobox">
+        <input id="make-search" type="text" placeholder="Rechercher une marque…"
+               role="combobox" aria-expanded="false" aria-controls="make-list"
+               aria-autocomplete="list" disabled>
+        <button type="button" id="make-clear" class="clear" hidden aria-label="Effacer la marque">×</button>
+        <ul id="make-list" role="listbox" hidden></ul>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="model-select">Modèle</label>
+      <select id="model-select" disabled>
+        <option value="">— choisir une marque d'abord —</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="gen-select">Motorisation et génération</label>
+      <select id="gen-select" disabled>
+        <option value="">— choisir un modèle d'abord —</option>
+      </select>
+    </div>
+  </form>
+
+  <p id="status" class="status" role="status" aria-live="polite">Chargement des données…</p>
+
+  <section id="result" class="result" hidden></section>
+
+  <section id="model-table" class="model-table" hidden></section>
+
+  <footer>
+    <p>Moyennes calculées sur les variantes dont la donnée est renseignée. Poids en kg,
+      consommation mixte en L/100 km (WLTP/NEDC selon les millésimes de la source).</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
